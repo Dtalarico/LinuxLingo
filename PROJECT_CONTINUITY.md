@@ -699,3 +699,24 @@ Observed Cengage grading defect:
 **After the lab:** Turn relevant candidates into accurate, source-attributed command drills in the current numbered JSON bank, preserving sequential IDs, existing drills, valid answers, and the distinction between guided execution and independent mastery. Validate JSON, unique IDs, and bank loading, then commit and verify only the approved harvest. If a lab ends before harvesting can be committed, report the uncommitted candidates clearly rather than silently losing them. Continue **LAB → LEARN → HARVEST → COMMIT → MOVE ON**.
 
 **Strict scope boundary:** This correction is an execution reminder, **not** authorization to change the Python engine, Master Specification, pedagogy, architecture, other projects, or historical records. Prioritize the student's graded lab. No unrelated documentation or feature work.
+
+
+## 2026-11-30 — Apache expert lab: 100/100 verified and harvested
+
+**Course task completed:** NOS-120 Cengage **Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?** Blackboard recorded **100/100**. The course average shown immediately afterward was **83.75%**, approximately one percentage point higher. This was guided execution with screenshots and live output inspection; it is strong operational evidence, not proof of delayed independent command recall.
+
+**Verified workflow and outcomes:**
+- Identified Linux01's lab-network IPv4 address as `192.168.10.26`; distinguished it from other interfaces and container networks.
+- Installed/confirmed `apache2`, started it, enabled it at boot, and verified the default page remotely from Linux02.
+- Added UFW rules for `80/tcp` and `443/tcp`, then enabled UFW. A mistaken `ufw allow status` invocation produced a missing-profile error; `ufw status` was the correct inspection command.
+- Created three document roots and distinct `index.html` files for Site A, Site B, and Site C.
+- Created name-based virtual-host definitions in `/etc/apache2/sites-available/` with `ServerName`, `ServerAlias`, and `DocumentRoot`; applied `www-data:www-data` ownership and recursive mode `755` per the lab; enabled all three sites with `a2ensite`; restarted Apache.
+- On Linux02, added `/etc/hosts` entries mapping each primary hostname and alias to `192.168.10.26`. Firefox displayed three distinct pages, proving Apache selected the correct virtual host.
+- Created executable Perl CGI program `/usr/lib/cgi-bin/test.pl`; `a2enmod cgi` correctly selected `cgid` under the threaded MPM. After Apache restart, `http://www.siteb.com/cgi-bin/test.pl` returned **Hello, World.**
+- Created empty `/var/www/sitec/InstallationManual.txt`; Linux02's `wget` resolved Site C, connected on port 80, received **200 OK**, and saved the expected zero-byte file.
+
+**Pedagogy/process lessons:** Continue beginner-paced, one-command-at-a-time guidance. Read the displayed instruction before introducing a later step. Explicitly distinguish owner/group changes from mode changes; sites-available from enabled sites; service start from boot enablement; static HTML from CGI execution; and a valid zero-byte download from a failed download. Example screenshots are not mandatory literal page text when the instruction says the page should match the learner's configured `index.html`.
+
+**Repository harvest (2026-11-30):** Added **LL288–LL312** to `scenario_bank_3.json`. The 25 drills cover IP inspection, Apache installation/service state, UFW HTTP/HTTPS rules and activation, document roots and HTML redirection, virtual-host directives, recursive ownership/modes, `a2ensite`, Apache restart, `/etc/hosts`, CGI creation/permission/module activation, `touch`, and `wget`. Provenance records guided execution, screenshots, Cengage verifier success, and Blackboard **100/100**. No Python engine, master-specification, or architecture changes were made.
+
+**Immediate NOS-120 work remaining:** Simulation 13-1 **Configure Time Services** and Guided Virtual Lab 13-1 **Configure an FTP Server with Linux**. Do not mark either complete until separately verified.
