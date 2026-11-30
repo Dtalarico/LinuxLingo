@@ -1806,5 +1806,594 @@
     "check": null,
     "explanation": "The lab screenshot showed ls -l reporting utwo:east1 ownership and cat displaying 'sample text'. Quoting preserves the filename's space.",
     "source": "NOS-120 Cengage Virtual Lab 10.3, 2026-11-13; guided command construction/hint comparison, PuTTY screenshots and Blackboard 100/100; independent delayed recall not established"
+  },
+  {
+    "id": "LL288",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "iproute2",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "ip-address"
+    ],
+    "prompt": "Display the network interfaces and IP addresses on a Linux web server so you can identify its IPv4 address.",
+    "answers": [
+      "ip addr",
+      "ip a"
+    ],
+    "check": null,
+    "explanation": "ip addr (abbreviated ip a) lists interface addresses. Select the address on the lab network rather than loopback, Docker, or an unrelated interface.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL289",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apt",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "package-management"
+    ],
+    "prompt": "Install the Apache HTTP server package on Ubuntu.",
+    "answers": [
+      "apt-get install apache2"
+    ],
+    "check": null,
+    "explanation": "On Ubuntu, the Apache package and service are named apache2. Running the command again safely reports when the newest version is already installed.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL290",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "systemd",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "service-management"
+    ],
+    "prompt": "Start the Apache service immediately without changing whether it starts at boot.",
+    "answers": [
+      "systemctl start apache2"
+    ],
+    "check": null,
+    "explanation": "start affects the current running state. It is distinct from enable, which configures startup behavior.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL291",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "systemd",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "service-management"
+    ],
+    "prompt": "Configure Apache to start automatically when Ubuntu boots.",
+    "answers": [
+      "systemctl enable apache2"
+    ],
+    "check": null,
+    "explanation": "enable creates the boot-time activation links. It does not necessarily start an inactive service immediately.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL292",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "ufw",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "firewall",
+      "http"
+    ],
+    "prompt": "Using UFW, permit inbound HTTP traffic explicitly by TCP port.",
+    "answers": [
+      "ufw allow 80/tcp"
+    ],
+    "check": null,
+    "explanation": "HTTP normally uses TCP port 80. Adding a rule while UFW is inactive records the rule for use when the firewall is enabled.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL293",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "ufw",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "firewall",
+      "https"
+    ],
+    "prompt": "Using UFW, permit inbound HTTPS traffic explicitly by TCP port.",
+    "answers": [
+      "ufw allow 443/tcp"
+    ],
+    "check": null,
+    "explanation": "HTTPS normally uses TCP port 443. This rule permits encrypted web traffic even if TLS is configured later.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL294",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "ufw",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "firewall"
+    ],
+    "prompt": "Check whether UFW is currently active and display its configured rules.",
+    "answers": [
+      "ufw status"
+    ],
+    "check": null,
+    "explanation": "ufw status reports active or inactive state. The invalid command 'ufw allow status' instead tries to find an application profile named status.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL295",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "ufw",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "firewall"
+    ],
+    "prompt": "Activate UFW now and configure it to be enabled at system startup.",
+    "answers": [
+      "ufw enable"
+    ],
+    "check": null,
+    "explanation": "ufw enable activates the firewall immediately and enables its startup integration. Review required allow rules before enabling it on a remote system.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL296",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "mkdir",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host",
+      "document-root"
+    ],
+    "prompt": "Create Site A's Apache document-root directory, including missing parent directories if necessary.",
+    "answers": [
+      "mkdir -p /var/www/sitea"
+    ],
+    "check": null,
+    "explanation": "-p creates missing parents and does not fail if the directory already exists. Apache serves Site A's files from this DocumentRoot.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL297",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "redirection",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host",
+      "html"
+    ],
+    "prompt": "Create /var/www/sitea/index.html containing an H1 heading that says Site A, replacing any previous file contents.",
+    "answers": [
+      "echo \"<h1>Site A</h1>\" > /var/www/sitea/index.html"
+    ],
+    "check": null,
+    "explanation": "> redirects echo's output and replaces the destination. A distinct index page proves that name-based virtual-host selection reached the intended DocumentRoot.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL298",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host",
+      "nano"
+    ],
+    "prompt": "Create or edit Site A's Apache virtual-host definition in Ubuntu's sites-available directory using Nano.",
+    "answers": [
+      "nano /etc/apache2/sites-available/sitea.conf"
+    ],
+    "check": null,
+    "explanation": "sites-available stores definitions. The site must later be enabled so Apache creates the corresponding sites-enabled link.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL299",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host"
+    ],
+    "prompt": "Inside Site A's <VirtualHost *:80> block, set the primary hostname to www.sitea.com.",
+    "answers": [
+      "ServerName www.sitea.com"
+    ],
+    "check": null,
+    "explanation": "ServerName is the canonical hostname Apache matches for this name-based virtual host.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL300",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host"
+    ],
+    "prompt": "Inside Site A's virtual-host block, accept sitea.com as an alternate hostname.",
+    "answers": [
+      "ServerAlias sitea.com"
+    ],
+    "check": null,
+    "explanation": "ServerAlias adds another hostname that selects the same virtual host. It does not itself provide DNS or /etc/hosts resolution.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL301",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host",
+      "document-root"
+    ],
+    "prompt": "Inside Site A's virtual-host block, set the directory from which Apache should serve the site.",
+    "answers": [
+      "DocumentRoot /var/www/sitea"
+    ],
+    "check": null,
+    "explanation": "DocumentRoot maps requests for the selected virtual host to Site A's content directory.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL302",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "chown",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "permissions",
+      "virtual-host"
+    ],
+    "prompt": "Recursively change Site A's document-root owner and group to Ubuntu Apache's www-data account.",
+    "answers": [
+      "chown -R www-data:www-data /var/www/sitea"
+    ],
+    "check": null,
+    "explanation": "The first www-data is the owner and the second is the group. -R applies the change to the directory and its existing contents.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL303",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "chmod",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "permissions",
+      "virtual-host"
+    ],
+    "prompt": "Recursively give Site A's owner full access and give its group and others read-and-enter access.",
+    "answers": [
+      "chmod -R 755 /var/www/sitea"
+    ],
+    "check": null,
+    "explanation": "755 is rwx/r-x/r-x. On a directory, execute permission means it can be traversed; on files it also adds execute permission, which is broader than ordinary static files require but matched this verified lab workflow.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL304",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "virtual-host"
+    ],
+    "prompt": "Enable the Apache virtual-host definition sitea.conf.",
+    "answers": [
+      "a2ensite sitea.conf"
+    ],
+    "check": null,
+    "explanation": "a2ensite creates the sites-enabled link for a definition stored in sites-available. Apache must then reload or restart to apply it.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL305",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "service-management"
+    ],
+    "prompt": "Restart the Apache web service using Ubuntu's service command.",
+    "answers": [
+      "service apache2 restart",
+      "systemctl restart apache2"
+    ],
+    "check": null,
+    "explanation": "A restart stops and starts Apache so enabled modules and site definitions are loaded. If it fails, inspect the configuration error before retrying.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL306",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "hosts",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "name-resolution"
+    ],
+    "prompt": "As root on the client machine, edit the local hostname mapping file with Nano.",
+    "answers": [
+      "nano /etc/hosts"
+    ],
+    "check": null,
+    "explanation": "/etc/hosts provides local name-to-address mappings without DNS. Existing localhost and IPv6 entries should be preserved.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL307",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "hosts",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "name-resolution",
+      "virtual-host"
+    ],
+    "prompt": "Add one /etc/hosts entry mapping both www.sitea.com and sitea.com to the web server at 192.168.10.26.",
+    "answers": [
+      "192.168.10.26 www.sitea.com sitea.com"
+    ],
+    "check": null,
+    "explanation": "One address may be followed by multiple whitespace-separated hostnames. This lets the client resolve both the ServerName and ServerAlias locally.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL308",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "cgi",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "perl"
+    ],
+    "prompt": "Create or edit the CGI Perl program test.pl in Ubuntu's standard Apache CGI directory using Nano.",
+    "answers": [
+      "nano /usr/lib/cgi-bin/test.pl"
+    ],
+    "check": null,
+    "explanation": "The lab's CGI URL /cgi-bin/test.pl maps to /usr/lib/cgi-bin/test.pl when Apache's CGI configuration is enabled.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL309",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "chmod",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "cgi",
+      "permissions"
+    ],
+    "prompt": "Add executable permission to /usr/lib/cgi-bin/test.pl without otherwise rewriting its mode.",
+    "answers": [
+      "chmod +x /usr/lib/cgi-bin/test.pl"
+    ],
+    "check": null,
+    "explanation": "CGI programs must be executable for Apache to run them. +x adds the execute bits permitted by the current umask/mode rules.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL310",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "apache",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "cgi",
+      "module"
+    ],
+    "prompt": "Enable CGI support in Apache on Ubuntu using the Apache module helper.",
+    "answers": [
+      "a2enmod cgi"
+    ],
+    "check": null,
+    "explanation": "With a threaded MPM, a2enmod may select cgid instead of cgi; that message is expected. Restart Apache afterward to activate the module.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL311",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "touch",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "file-download"
+    ],
+    "prompt": "Create an empty file named InstallationManual.txt in Site C's document root.",
+    "answers": [
+      "touch /var/www/sitec/InstallationManual.txt"
+    ],
+    "check": null,
+    "explanation": "touch creates the file if absent. An empty file is still a valid HTTP resource and produces a zero-byte download.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
+  },
+  {
+    "id": "LL312",
+    "type": "scenario",
+    "difficulty": "beginner",
+    "tier": "fluency",
+    "category": "wget",
+    "tags": [
+      "apache",
+      "2026-11-30",
+      "lab-harvest",
+      "guided-execution",
+      "verifier-passed",
+      "virtual-lab-13-2",
+      "http",
+      "file-download"
+    ],
+    "prompt": "From the client, download Site C's InstallationManual.txt over HTTP using wget.",
+    "answers": [
+      "wget http://www.sitec.com/InstallationManual.txt"
+    ],
+    "check": null,
+    "explanation": "wget resolves the hostname, connects to the server, requests the resource, and saves it in the current directory. HTTP 200 OK confirms success; zero bytes are expected for this lab's empty file.",
+    "source": "NOS-120 Cengage Virtual Lab 13-2 Expert: Can You Deploy an Apache Web Server in Linux?, 2026-11-30; guided execution with screenshots; Cengage verifier and Blackboard grade 100/100"
   }
 ]
