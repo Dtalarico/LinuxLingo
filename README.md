@@ -3,9 +3,12 @@
 **A terminal-first Python trainer for Linux command-line fluency through scenarios, active recall, and practical troubleshooting.**
 
 **Author:** David M. Talarico  
-**Last documented project status:** November 13, 2026  
-**Implementation:** Working-source Python CLI MVP and three JSON scenario banks  
-**Current documented corpus:** 287 drills (LL001–LL287; 100 + 100 + 87), including 15 guided Virtual Lab 10.3 drills harvested November 13; counts reflect repository data, not a fresh clean-machine test  
+**Last documented project status:** November 30, 2026
+
+**Implementation:** Working-source Python CLI MVP and four JSON scenario banks
+
+**Current documented corpus:** 344 drills (LL001–LL344; 100 + 100 + 112 + 32), including the verified Apache expert-lab and guided FTP-lab harvests from November 30; counts reflect repository data and the structural validation recorded in project continuity
+
 **Next portfolio priority:** Reproducible CLI demonstration and automated tests
 
 > **Learning principle:** Linux should be learned like a language: commands as vocabulary, flags as grammar, pipelines as composition, and real terminal tasks as conversation.
@@ -15,7 +18,7 @@
 | Component / capability | Implemented or documented status |
 |---|---|
 | `linuxlingo.py` | Python command-line application that loads the configured JSON scenario banks, presents random practice prompts, accepts typed answers and tracks a session score |
-| Scenario banks | Three numbered JSON banks, documented as 287 drills through the November 13 guided harvest |
+| Scenario banks | Four numbered JSON banks, structurally validated as 344 drills through the November 30 FTP harvest |
 | Basic feedback | Whitespace-normalized string matching against accepted answers; PASS / FAIL and an expected-answer example, with explanation when supplied |
 | Duplicate-ID protection | Loader rejects duplicate IDs across valid loaded drills |
 | Safe command handling | Learner-entered command text is compared as text; the MVP does **not** execute arbitrary learner commands |
@@ -35,11 +38,12 @@ See the [canonical Master Specification](LINUXLINGO_MASTER_SPEC.md) for the full
 
 ## Running the current prototype
 
-The main program is [`linuxlingo.py`](linuxlingo.py), with three configured JSON sources:
+The main program is [`linuxlingo.py`](linuxlingo.py), with four configured JSON sources:
 
 - [`scenario_bank.json`](scenario_bank.json)
 - [`scenario_bank_2.json`](scenario_bank_2.json)
 - [`scenario_bank_3.json`](scenario_bank_3.json)
+- [`scenario_bank_4.json`](scenario_bank_4.json)
 
 From a local checkout with an appropriate Python 3 interpreter:
 

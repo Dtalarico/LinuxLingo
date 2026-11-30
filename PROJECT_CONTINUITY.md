@@ -720,3 +720,22 @@ Observed Cengage grading defect:
 **Repository harvest (2026-11-30):** Added **LL288–LL312** to `scenario_bank_3.json`. The 25 drills cover IP inspection, Apache installation/service state, UFW HTTP/HTTPS rules and activation, document roots and HTML redirection, virtual-host directives, recursive ownership/modes, `a2ensite`, Apache restart, `/etc/hosts`, CGI creation/permission/module activation, `touch`, and `wget`. Provenance records guided execution, screenshots, Cengage verifier success, and Blackboard **100/100**. No Python engine, master-specification, or architecture changes were made.
 
 **Immediate NOS-120 work remaining:** Simulation 13-1 **Configure Time Services** and Guided Virtual Lab 13-1 **Configure an FTP Server with Linux**. Do not mark either complete until separately verified.
+
+
+---
+
+## 2026-11-30 — Guided FTP server/client lab harvested and structurally verified
+
+**Course task completed:** NOS-120 Cengage **Virtual Lab 13-1 Guided: Configure an FTP Server with Linux**. The author completed the displayed verifier checkpoints, submitted the lab, and reported that Blackboard recorded the grade; the course grade displayed afterward was **83.75%**. The exact individual numeric lab score was not visible in the evidence retained for this update, so this record does not invent one. Work was guided with Cengage hints, proposed-command review, terminal output inspection, and live troubleshooting; it does not establish delayed independent recall.
+
+**Server workflow on Linux01:** Refreshed APT metadata and installed `vsftpd`; confirmed its configuration files under `/etc`; edited `/etc/vsftpd.conf`; configured `/etc/ftp.banner`; created `user01`; created and inspected `/home/user01/FromUbuntu-A`; enabled local login/write support and passive FTP ports 40000–40010; opened that TCP range in UFW; restarted, started, enabled, and inspected `vsftpd`; and secured `/etc/vsftpd.conf` with mode `600`. The mode change applied only to the configuration file, not to files displayed later in `user01`'s home directory.
+
+**Firewall evidence and interpretation:** `ufw allow 40000:40010/tcp` and `ufw allow ftp` updated stored IPv4/IPv6 rules. `ufw reload` reported **Firewall not enabled (skipping reload)**, and `ufw status verbose` remained inactive. This was interpreted correctly as an inactive firewall with saved rules, not as a failure to record the rules and not as evidence that the lab instructed UFW activation at that point.
+
+**Client workflow on Linux02:** Installed Vim and the FTP client, created local `FTPTest-A`, connected with `ftp 172.20.6.178`, observed the configured banner, authenticated as `user01`, listed the remote home directory, uploaded `FTPTest-A` with `put`, downloaded `FromUbuntu-A` with `get`, and disconnected with `quit`. `put` copied the client file from Linux02 into the authenticated user's remote home on Linux01; `get` copied the remote file from Linux01 back to Linux02.
+
+**Repository harvest:** Added **LL313–LL344** in new `scenario_bank_4.json`. The 32 drills cover package installation, configuration discovery, Vim navigation/search, banner and passive-mode directives, interactive account creation, server/client test files, passive and named FTP firewall rules, UFW inactive-state interpretation, `vsftpd` runtime/boot state, configuration-file permissions, interface-address inspection, FTP connection/authentication, remote listing, upload, download, and disconnect. Added bank 4 to the Python loader and updated the current-first README to 344 drills across four banks. No Master Specification, pedagogical doctrine, or unrelated architecture was changed; the fourth bank follows the established numbered-bank scaling convention.
+
+**Verification performed:** Parsed all four JSON banks; verified 344 total entries, 344 unique IDs, continuous LL001–LL344 numbering, required `id`/`prompt`/nonempty `answers` fields, and successful `linuxlingo.load_drills()` loading of all 344 drills. This validates repository structure and loader integration, not semantic correctness of every historical drill or learner mastery.
+
+**Immediate NOS-120 work remaining:** Simulation 13-1 **Configure Time Services**. Do not mark it complete until separately verified.
