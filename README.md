@@ -76,7 +76,7 @@ Use **selective, version-controlled diagrams** (e.g., editable SVG or Mermaid) w
 | Current state, milestones, handoff, and dated development evidence | [Project Continuity](PROJECT_CONTINUITY.md) |
 | Intended learning architecture, teaching method and design choices | [LinuxLingo Master Specification](LINUXLINGO_MASTER_SPEC.md) |
 | Existing application behavior | [Python CLI source](linuxlingo.py) |
-| Actual practice content | [Three scenario banks](scenario_bank.json) and the numbered follow-on banks linked above |
+| Actual practice content | [Four scenario banks](scenario_bank.json) and the numbered follow-on banks linked above |
 | Required proof for a professional portfolio | [Portfolio readiness roadmap](docs/portfolio-readiness.md) |
 | Documentation, diagram and evidence standards | [Documentation policy](docs/documentation-policy.md) |
 | Guided lab and certification learning references | [Guided Linux Practice Resources](GUIDED_LINUX_PRACTICE_RESOURCES.md) |
